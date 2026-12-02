@@ -144,3 +144,11 @@ sum(is.na(dane_naprawione$price_pln)) - sum(is.na(dane_uzupelnione$price_pln))  
 sum(is.na(dane_uzupelnione$price_pln))  # zostaje 5 zestawów bez liczby klocków
 ```
 
+```{r}
+plot_trace(imp, trend = TRUE)
+```
+
+```{r}
+ggmice(imp, aes(x = age, y = bmi)) +
+```
+
