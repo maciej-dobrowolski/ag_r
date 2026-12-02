@@ -9,8 +9,23 @@ knitr::opts_chunk$set(echo = TRUE)
 ```
 
 ```{r}
+install.packages("validate")
+install.packages("validatetools")
+install.packages("dcmodify")
+install.packages("errorlocate")
+install.packages("ggmice")
+```
+
+
+```{r}
 library(tidyverse)
 library(naniar)
+library(mice)
+library(validate)
+library(validatetools)
+library(dcmodify)
+library(errorlocate)
+library(ggmice)
 dane <- read.csv("sets_export.csv")
 ```
 
@@ -35,6 +50,7 @@ gg_miss_upset(dane,
             nsets = 5)
 ```
 
+
 jakie założenia powinny spełniać nasze dane np . wiek powyżej 0, w ciąży to kobieta a nie mężczyzna
 
 Reguły/założenia naszego projektu:
@@ -47,3 +63,53 @@ Reguły/założenia naszego projektu:
 ```{r}
 
 ```
+
+
+
+```{r}
+#str.replace na dane z age
+```
+
+
+```{r}
+dane %>% distinct(category)
+```
+
+
+```{r}
+reguly <- validator(
+  piece_count > 0,
+  grepl("^[0-9]{13}$", ean),
+  price_pln > 0,
+  price_pln_promoklocki > 0,
+  set_number > 1000
+)
+```
+
+```{r}
+cf <- confront(dane, reguly, key="id")
+
+summary(cf)
+barplot(cf)
+```
+
+```{r}
+dane_naprawione <- replace_errors(dane, reguly)
+
+sum(is.na(dane))
+sum(is.na(dane_naprawione))
+```
+
+```{r}
+dane_naprawione <- dane_naprawione %>%
+  mutate(ean = if_else(grepl("^[0-9]{13}$", ean), ean, NA))
+```
+
+# Na podstawie wykresów diagnostycznych - blg g
+
+gas 
+
+Najlepszym sposobem na imputację danych jest:
+- mediana / średnia - są nieporządane
+- hotdeck - kiedy szukasz dawcę / biorcę
+- funkcja mice - czy bardziej przewidujesz to czego nie masz 🦧
