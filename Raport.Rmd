@@ -115,6 +115,32 @@ Najlepszym sposobem na imputację danych jest:
 - funkcja mice - czy bardziej przewidujesz to czego nie masz 
 
 ```{r}
-imp <- mice(dane_naprawione, m = 5, maxit = 10, printFlag = FALSE)
+# Uzupełniamy cenę (price_pln) na podstawie cech zestawu.
+# Identyfikatory (id, ean, set_number) i teksty nie mogą wchodzić do mice
+# -> "system is computationally singular".
+dane_do_imp <- dane_naprawione %>%
+  transmute(
+    price_pln,
+    piece_count,
+    minifig_count,
+    release_year = as.integer(substr(release_date, 1, 4)),
+    min_age      = as.integer(str_extract(age, "^[0-9]+")),        # "8-12" -> 8, "18+" -> 18
+    category     = fct_lump_n(factor(str_to_lower(category)), n = 15)  # 122 kategorie -> 15 + "Other"
+  )
+
+# Uzupełniamy tylko price_pln, reszta kolumn to tylko predyktory.
+meth <- make.method(dane_do_imp)
+meth[] <- ""
+meth["price_pln"] <- "pmm"
+
+imp <- mice(dane_do_imp, m = 5, maxit = 10, method = meth,
+            printFlag = FALSE, seed = 123)
+
+# wstawiamy uzupełnioną cenę z powrotem do pełnych danych
+dane_uzupelnione <- dane_naprawione %>%
+  mutate(price_pln = complete(imp, 1)$price_pln)
+
+sum(is.na(dane_naprawione$price_pln)) - sum(is.na(dane_uzupelnione$price_pln))  # ile cen uzupełniono
+sum(is.na(dane_uzupelnione$price_pln))  # zostaje 5 zestawów bez liczby klocków
 ```
 
