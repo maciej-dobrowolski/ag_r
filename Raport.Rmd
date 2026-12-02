@@ -149,6 +149,15 @@ plot_trace(imp, trend = TRUE)
 ```
 
 ```{r}
-ggmice(imp, aes(x = age, y = bmi)) +
+# rozkład cen: znane (observed) vs uzupełnione (imputed)
+ggmice(imp, aes(x = price_pln)) +
+  geom_density() +
+  scale_x_log10()   # ceny są mocno skośne, w skali log widać więcej
+```
+
+```{r}
+# zależność ceny od liczby klocków: znane vs uzupełnione
+ggmice(imp, aes(x = piece_count, y = price_pln)) +
+  geom_point(alpha = 0.3)
 ```
 
