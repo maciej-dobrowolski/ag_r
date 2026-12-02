@@ -179,4 +179,4 @@ INTERPRETACJA:
 Wniosek: Wartości są zgodne z trendem, który jest widoczny w danych rzeczywistych. Model dobrze przewiduje ceny zestawów Lego na podstawie liczby klocków.
 
 
-
+# Do domu: pomyśleć na wizualizacją danych, która pokaże zależność ceny od liczby klocków i kategorii zestawu.
