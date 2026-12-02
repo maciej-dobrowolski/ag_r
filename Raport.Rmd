@@ -152,12 +152,18 @@ INTERPRETACJA:
 Wniosek: Wartości imputowane są stabilne w kolejnych iteracjach, co oznacza, że model dobrze przewiduje brakujące wartości cen zestawów Lego.
 
 ```{r}
+plot_pattern(dane_naprawione)
+```
+
+Nie zaobserowano wzorców braków danych w zależności od innych zmiennych. Braki danych w cenach zestawów Lego są losowe, co oznacza, że nie ma systematycznych przyczyn ich występowania.
+
+```{r}
 # rozkład cen: znane (observed) vs uzupełnione (imputed)
 ggmice(imp, aes(x = price_pln)) +
   geom_density() +
   scale_x_log10()   # ceny są mocno skośne, w skali log widać więcej
 ```
-Interpretacja: 
+INTERPRETACJA: 
 - różowa krzywa - wartości uzupełnione przez model
 - niebieska krzywa - wartości rzeczywiste
 Wniosek: Wartości uzupełnione przez model są zgodne z rozkładem rzeczywistym
@@ -167,7 +173,10 @@ Wniosek: Wartości uzupełnione przez model są zgodne z rozkładem rzeczywistym
 ggmice(imp, aes(x = piece_count, y = price_pln)) +
   geom_point(alpha = 0.3)
 ```
-Interpretacja:
+INTERPRETACJA:
 -różowe kropki - wartości przewidziane przez model
 -niebieskie kropki - rzeczywiste wartości 
 Wniosek: Wartości są zgodne z trendem, który jest widoczny w danych rzeczywistych. Model dobrze przewiduje ceny zestawów Lego na podstawie liczby klocków.
+
+
+
