@@ -112,4 +112,9 @@ gas
 Najlepszym sposobem na imputację danych jest:
 - mediana / średnia - są nieporządane
 - hotdeck - kiedy szukasz dawcę / biorcę
-- funkcja mice - czy bardziej przewidujesz to czego nie masz 🦧
+- funkcja mice - czy bardziej przewidujesz to czego nie masz 
+
+```{r}
+imp <- mice(dane_naprawione, m = 5, maxit = 10, printFlag = FALSE)
+```
+
