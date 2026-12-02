@@ -91,4 +91,5 @@ dane_naprawione <- dane_naprawione %>%
   mutate(ean = if_else(grepl("^[0-9]{13}$", ean), ean, NA))
 ```
 
-# Na podstawie wykresów diagnostycznych
+# Na podstawie wykresów diagnostycznych - blg g
+gas 
