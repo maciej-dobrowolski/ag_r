@@ -30,10 +30,20 @@ vis_miss(dane)
 gg_miss_fct(dane, fct = release_date)
 ```
 
-
-
 ```{r}
 gg_miss_upset(dane,
             nsets = 5)
 ```
 
+jakie założenia powinny spełniać nasze dane np . wiek powyżej 0, w ciąży to kobieta a nie mężczyzna
+
+Reguły/założenia naszego projektu:
+
+1.  Conajmniej 1 klocek Lego (piece_count);
+2.  ean - kod produktu conajmniej 13 cyfr;
+3.  Cena powyżej 0 (price_pln)
+4.  Powyżej 1000 (set_number)
+
+```{r}
+
+```
