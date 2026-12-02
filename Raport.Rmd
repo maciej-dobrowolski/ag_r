@@ -147,6 +147,9 @@ sum(is.na(dane_uzupelnione$price_pln))  # zostaje 5 zestawów bez liczby klockó
 ```{r}
 plot_trace(imp, trend = TRUE)
 ```
+INTERPRETACJA:
+- czarna, gruba i przerywana linia - średnia wartość imputacji w kolejnych iteracjach
+Wniosek: Wartości imputowane są stabilne w kolejnych iteracjach, co oznacza, że model dobrze przewiduje brakujące wartości cen zestawów Lego.
 
 ```{r}
 # rozkład cen: znane (observed) vs uzupełnione (imputed)
@@ -154,10 +157,17 @@ ggmice(imp, aes(x = price_pln)) +
   geom_density() +
   scale_x_log10()   # ceny są mocno skośne, w skali log widać więcej
 ```
+Interpretacja: 
+- różowa krzywa - wartości uzupełnione przez model
+- niebieska krzywa - wartości rzeczywiste
+Wniosek: Wartości uzupełnione przez model są zgodne z rozkładem rzeczywistym
 
 ```{r}
 # zależność ceny od liczby klocków: znane vs uzupełnione
 ggmice(imp, aes(x = piece_count, y = price_pln)) +
   geom_point(alpha = 0.3)
 ```
-
+Interpretacja:
+-różowe kropki - wartości przewidziane przez model
+-niebieskie kropki - rzeczywiste wartości 
+Wniosek: Wartości są zgodne z trendem, który jest widoczny w danych rzeczywistych. Model dobrze przewiduje ceny zestawów Lego na podstawie liczby klocków.
